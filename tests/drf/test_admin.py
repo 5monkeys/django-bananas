@@ -1,6 +1,7 @@
 from contextlib import contextmanager
 from functools import wraps
 from typing import ClassVar
+from unittest import mock
 
 import pytest
 from django.contrib.auth.models import AnonymousUser, Group, Permission, User
@@ -11,6 +12,11 @@ from django.urls import reverse
 from bananas import admin
 
 rest_framework = pytest.importorskip("rest_framework")
+from rest_framework.viewsets import ViewSet
+
+from bananas.admin.api import views
+from bananas.admin.api.mixins import BananasAPI
+from bananas.admin.api.router import register, register_default, router
 
 
 class TestAPI(TestCase):
@@ -175,3 +181,26 @@ class TestAPI(TestCase):
 
         data = response.json()
         self.assertEqual(data["bar"], True)
+
+
+class TestRegisterDefault(TestCase):
+    def test_register_default_skips_overridden_basename(self):
+        class CustomLoginAPI(BananasAPI, ViewSet):
+            name = "Custom log in"
+            basename = "login"
+
+            class Admin:
+                app_label = "bananas"
+
+        registry = [item for item in router.registry if item[2] != "bananas.login"]
+        with mock.patch.object(router, "registry", registry):
+            register(CustomLoginAPI)
+            register_default(views.LoginAPI)
+            register_default(views.LoginAPI)
+
+            login_views = [
+                viewset
+                for _prefix, viewset, basename in router.registry
+                if basename == "bananas.login"
+            ]
+            self.assertEqual(login_views, [CustomLoginAPI])
