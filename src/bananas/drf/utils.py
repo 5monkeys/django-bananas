@@ -49,7 +49,6 @@ def parse_header_datetime(request: Request, header: str) -> datetime.datetime:
         raise InvalidHeader(header) from e
 
 
-# This can be inlined with a walrus expression but we need to keep support for pre 3.8.
 def clean_tags(tags: Iterable[str]) -> Iterable[str]:
     for tag in tags:
         cleaned = tag.strip().strip('"')
