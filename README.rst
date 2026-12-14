@@ -33,7 +33,8 @@ with the ``drf`` extra to keep those in sync:
 Currently tested only for
 
 -   Django 5.2 under Python 3.10-3.14
--   Django 6.0 under Python 3.12-3.14
+-   Django 6.0 under Python 3.12-3.15
+-   Django 6.1 under Python 3.12-3.15
 
 Python 3.8 and 3.9, and Django 4.2, 5.0 and 5.1, are no longer supported.
 Use django-bananas 3.1 or earlier for those versions.

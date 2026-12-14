@@ -16,6 +16,7 @@
           python312 = pkgs.python312;
           python313 = pkgs.python313;
           python314 = pkgs.python314;
+          python315 = pkgsUnstable.python315;
           uv = pkgsUnstable.uv;
         };
         devShell = pkgs.mkShell {
@@ -25,6 +26,7 @@
             python312
             python313
             python314
+            python315
             uv
           ];
           shellHook = ''
