@@ -1,13 +1,13 @@
 from django.urls import include, re_path
 
 from bananas.admin.api import views
-from bananas.admin.api.router import register, router
+from bananas.admin.api.router import register_default, router
 
-register(views.LoginAPI)
-register(views.LogoutAPI)
-register(views.MeAPI)
-register(views.ChangePasswordAPI)
-register(views.TranslationAPI)
+register_default(views.LoginAPI)
+register_default(views.LogoutAPI)
+register_default(views.MeAPI)
+register_default(views.ChangePasswordAPI)
+register_default(views.TranslationAPI)
 
 schema_view = router.get_schema_view()
 
